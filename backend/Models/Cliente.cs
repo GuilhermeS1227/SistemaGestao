@@ -4,7 +4,7 @@ using System.ComponentModel.DataAnnotations.Schema;
 namespace SistemaGestao.Models;
 
 [Table("clientes")]
-public class cliente
+public class Cliente
 {
     [Column("id")]
     public int Id { get; set; }

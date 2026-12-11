@@ -7,5 +7,5 @@ public class AppDbContext : DbContext
 {
     public AppDbContext(DbContextOptions<AppDbContext> options) : base(options) { }
     
-    public DbSet<cliente> Clientes => Set<cliente>();
+    public DbSet<Cliente> Clientes => Set<Cliente>();
 }
