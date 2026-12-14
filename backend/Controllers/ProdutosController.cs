@@ -2,18 +2,25 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using SistemaGestao.Data;
 using SistemaGestao.Models;
+using Microsoft.AspNetCore.Authorization;
 
 namespace SistemaGestao.Controllers;
 
 [ApiController]
 [Route("api/[controller]")]
+[Authorize]
 public class ProdutosController: ControllerBase
 {
     private readonly AppDbContext _context;
+    private readonly IWebHostEnvironment _env;
 
-    public ProdutosController(AppDbContext context)
+    private static readonly string[] ExtensoesPermitidas = { ".jpg", ".jpeg", ".png", ".webp" };
+    private const long TamanhoMaximo = 2 * 1024 * 1024; //2 MB
+
+    public ProdutosController(AppDbContext context, IWebHostEnvironment env)
     {
         _context = context;
+        _env = env;
     }
 
     //GET api/produtos
@@ -87,6 +94,62 @@ public class ProdutosController: ControllerBase
             return Conflict(new { mensagem = "Nao e possivel excluir: este produto ja foi vendido"});
         }
 
+        ApagarImagem(produto.ImagemUrl);
+
         return NoContent();
     }
+
+    // POST api/produtos/5/imagem
+    [HttpPost("{id}/imagem")]
+    public async Task<IActionResult> UploadImagem(int id, IFormFile arquivo)
+    {
+        var produto = await _context.Produtos.FindAsync(id);
+
+        if (produto == null)    
+            return NotFound();
+        
+        if (arquivo == null || arquivo.Length == 0)
+            return BadRequest(new {mensagem = "Envie um arquivo"});
+
+        if (arquivo.Length > TamanhoMaximo)
+            return BadRequest(new {mensagem = "A imagem deve ter no maximo 2 MB"});
+
+        var extensao = Path.GetExtension(arquivo.FileName).ToLowerInvariant();
+
+        if(!ExtensoesPermitidas.Contains(extensao))
+            return BadRequest(new {mensagem = "Formato invalido. Use JPG, PNG OU WEBP"});
+        
+        var pasta = Path.Combine(_env.ContentRootPath, "uploads", "produtos");
+        Directory.CreateDirectory(pasta);
+
+        var nomeArquivo = $"{Guid.NewGuid()}{extensao}";
+        var caminho = Path.Combine(pasta, nomeArquivo);
+
+        using (var stream = new FileStream(caminho, FileMode.Create))
+        {
+            await arquivo.CopyToAsync(stream);
+        }
+
+        //Se ja existia imagem, apaga a antiga
+        ApagarImagem(produto.ImagemUrl);
+
+        produto.ImagemUrl = $"/uploads/produtos/{nomeArquivo}";
+        await _context.SaveChangesAsync();
+
+        return Ok(new { imagemUrl = produto.ImagemUrl });
+    }
+
+    private void ApagarImagem(string? imagemUrl)
+{
+    if(string.IsNullOrEmpty(imagemUrl))
+        return;
+    
+    //GetFileName garante que so o nome do arquivo seja usado - evita "../" no caminho
+    var nomeArquivo = Path.GetFileName(imagemUrl);
+    var caminho = Path.Combine(_env.ContentRootPath, "uploads", "produtos", nomeArquivo);
+
+    if (System.IO.File.Exists(caminho))
+        System.IO.File.Delete(caminho);
 }
+}
+
