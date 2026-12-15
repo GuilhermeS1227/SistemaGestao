@@ -37,6 +37,14 @@ builder.Services
 
 builder.Services.AddOpenApi();
 
+builder.Services.AddCors(options =>
+{
+    options.AddPolicy("Frontend", policy =>
+        policy.WithOrigins("http://localhost:5173")
+              .AllowAnyHeader()
+              .AllowAnyMethod());
+});
+
 var app = builder.Build();
 
 var uploadsPath = Path.Combine(builder.Environment.ContentRootPath, "uploads");
@@ -55,6 +63,8 @@ app.UseStaticFiles(new StaticFileOptions
     FileProvider = new PhysicalFileProvider(uploadsPath),
     RequestPath = "/uploads"
 });
+
+app.UseCors("Frontend");  
 
 app.UseAuthentication();
 
