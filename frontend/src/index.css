@@ -162,3 +162,303 @@ input:focus {
   margin: 0;
   color: #64748b;
 }
+
+/* ---------- páginas ---------- */
+.pagina-topo {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+}
+
+.pagina-topo h2 {
+  margin: 0;
+}
+
+.pagina-topo + .erro {
+  margin-bottom: 16px;
+}
+
+.card {
+  background: #fff;
+  border-radius: 12px;
+  padding: 16px;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.06);
+}
+
+.tabela-wrapper {
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th,
+td {
+  text-align: left;
+  padding: 10px 12px;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+th {
+  font-size: 13px;
+  color: #64748b;
+  text-transform: uppercase;
+}
+
+.acoes {
+  white-space: nowrap;
+  text-align: right;
+}
+
+.btn-link {
+  background: none;
+  border: none;
+  color: var(--cor-primaria);
+  font-weight: 600;
+  padding: 4px 8px;
+}
+
+.btn-link:hover {
+  text-decoration: underline;
+}
+
+.btn-link.perigo {
+  color: #dc2626;
+}
+
+.btn-secundario {
+  background: #e2e8f0;
+  color: var(--cor-texto);
+  border: none;
+  border-radius: 8px;
+  padding: 10px 16px;
+  font-weight: 600;
+}
+
+/* ---------- modal e formulário em grade ---------- */
+.modal-fundo {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  z-index: 50;
+}
+
+.modal {
+  background: #fff;
+  width: 100%;
+  max-width: 560px;
+  max-height: 90vh;
+  overflow-y: auto;
+  border-radius: 12px;
+  padding: 24px;
+}
+
+.modal-topo {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+}
+
+.modal-topo h3 {
+  margin: 0;
+}
+
+.modal-fechar {
+  background: none;
+  border: none;
+  font-size: 28px;
+  line-height: 1;
+  color: #64748b;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.form-grid .col-2 {
+  grid-column: span 2;
+}
+
+.form-acoes {
+  grid-column: span 2;
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+@media (max-width: 520px) {
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .form-grid .col-2,
+  .form-acoes {
+    grid-column: span 1;
+  }
+}
+
+/* ---------- produtos ---------- */
+textarea,
+select {
+  padding: 10px 12px;
+  border: 1px solid var(--cor-borda);
+  border-radius: 8px;
+}
+
+textarea:focus,
+select:focus {
+  outline: 2px solid var(--cor-primaria);
+  border-color: transparent;
+}
+
+textarea {
+  resize: vertical;
+  min-height: 80px;
+}
+
+.miniatura {
+  width: 48px;
+  height: 48px;
+  object-fit: cover;
+  border-radius: 8px;
+  display: block;
+  background: #e2e8f0;
+}
+
+.miniatura.vazia {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 10px;
+  color: #64748b;
+  text-align: center;
+}
+
+.preview {
+  display: block;
+  margin-top: 8px;
+  max-width: 100%;
+  max-height: 160px;
+  border-radius: 8px;
+  border: 1px solid var(--cor-borda);
+}
+
+.dica {
+  color: #64748b;
+  font-size: 12px;
+}
+
+.estoque-baixo {
+  color: #dc2626;
+  font-weight: 600;
+}
+
+/* ---------- vendas ---------- */
+.modal-largo {
+  max-width: 760px;
+}
+
+.sucesso {
+  background: #dcfce7;
+  color: #166534;
+  padding: 10px 12px;
+  border-radius: 8px;
+  font-size: 14px;
+  margin-bottom: 16px;
+}
+
+.linha-adicionar {
+  display: grid;
+  grid-template-columns: 1fr 90px auto;
+  gap: 12px;
+  align-items: end;
+  margin: 16px 0;
+}
+
+.total-venda {
+  text-align: right;
+  font-size: 20px;
+  font-weight: 700;
+  margin: 16px 0;
+}
+
+.modal .erro {
+  margin-bottom: 16px;
+}
+
+.form-acoes-linha {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+@media (max-width: 520px) {
+  .linha-adicionar {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ---------- dashboard ---------- */
+.cards-indicadores {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.indicador {
+  background: #fff;
+  border-radius: 12px;
+  padding: 16px;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.06);
+}
+
+.indicador span {
+  display: block;
+  font-size: 13px;
+  color: #64748b;
+  margin-bottom: 8px;
+}
+
+.indicador strong {
+  font-size: 24px;
+}
+
+.graficos {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.graficos h3 {
+  margin: 0 0 16px;
+  font-size: 16px;
+}
+
+@media (max-width: 800px) {
+  .graficos {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ---------- aviso do CEP ---------- */
+label .dica,
+.aviso-cep {
+  font-weight: 400;
+  font-size: 12px;
+}
+
+.aviso-cep {
+  color: #b45309;
+}

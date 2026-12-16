@@ -5,6 +5,7 @@ using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.IdentityModel.Tokens;
 using SistemaGestao.Services;
 using Microsoft.Extensions.FileProviders;
+using SistemaGestao.Models;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -46,6 +47,34 @@ builder.Services.AddCors(options =>
 });
 
 var app = builder.Build();
+
+// cria um usuário de demonstração se o banco ainda não tiver nenhum
+using (var scope = app.Services.CreateScope())
+{
+    try
+    {
+        var context = scope.ServiceProvider.GetRequiredService<AppDbContext>();
+
+        if (!context.Usuarios.Any())
+        {
+            context.Usuarios.Add(new Usuario
+            {
+                Nome = "Administrador",
+                Email = "admin@email.com",
+                SenhaHash = BCrypt.Net.BCrypt.HashPassword("123456"),
+                CriadoEm = DateTime.Now
+            });
+
+            context.SaveChanges();
+        }
+    }
+    catch (Exception ex)
+    {
+        app.Logger.LogError(ex,
+            "Falha ao acessar o banco de dados. Confira a connection string e se o MySQL está rodando.");
+        throw;
+    }
+}
 
 var uploadsPath = Path.Combine(builder.Environment.ContentRootPath, "uploads");
 Directory.CreateDirectory(Path.Combine(uploadsPath, "produtos"));
