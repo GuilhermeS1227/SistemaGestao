@@ -1,33 +1,36 @@
-import { useState } from "react";
-import api from "./services/api";
+import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
+import { AuthProvider } from "./contexts/AuthContext";
+import RotaProtegida from "./components/RotaProtegida";
+import Layout from "./components/Layout";
+import Login from "./pages/Login";
+import Dashboard from "./pages/Dashboard";
+import Clientes from "./pages/Clientes";
+import Produtos from "./pages/Produtos";
+import Vendas from "./pages/Vendas";
 
-function App() {
-  const [resultado, setResultado] = useState("");
-
-  async function testar() {
-    try {
-      const login = await api.post("/api/auth/login", {
-        email: "voce@email.com",
-        senha: "123456",
-      });
-
-      localStorage.setItem("token", login.data.token);
-
-      const clientes = await api.get("/api/clientes");
-      setResultado(`Deu certo! ${clientes.data.length} clientes encontrados.`);
-    } catch (erro) {
-      setResultado("Erro: " + erro.message);
-      console.error(erro);
-    }
-  }
-
+export default function App() {
   return (
-    <div style={{ padding: 24 }}>
-      <h1>Teste de conexão</h1>
-      <button onClick={testar}>Testar API</button>
-      <p>{resultado}</p>
-    </div>
+    <BrowserRouter>
+      <AuthProvider>
+        <Routes>
+          <Route path="/login" element={<Login />} />
+
+          <Route
+            element={
+              <RotaProtegida>
+                <Layout />
+              </RotaProtegida>
+            }
+          >
+            <Route path="/" element={<Dashboard />} />
+            <Route path="/clientes" element={<Clientes />} />
+            <Route path="/produtos" element={<Produtos />} />
+            <Route path="/vendas" element={<Vendas />} />
+          </Route>
+
+          <Route path="*" element={<Navigate to="/" replace />} />
+        </Routes>
+      </AuthProvider>
+    </BrowserRouter>
   );
 }
-
-export default App;

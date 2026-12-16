@@ -15,4 +15,20 @@ api.interceptors.request.use((config) => {
   return config;
 });
 
+// roda depois de TODA resposta: se o token venceu (401), volta para o login
+api.interceptors.response.use(
+  (resposta) => resposta,
+  (erro) => {
+    const ehLogin = erro.config?.url?.includes("/api/auth/login");
+
+    if (erro.response?.status === 401 && !ehLogin) {
+      localStorage.removeItem("token");
+      localStorage.removeItem("usuario");
+      window.location.href = "/login";
+    }
+
+    return Promise.reject(erro);
+  }
+);
+
 export default api;
