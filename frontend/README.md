@@ -3,7 +3,7 @@
 Sistema web para gestão de **clientes, produtos e vendas**, com autenticação, upload de imagens e dashboard de indicadores.
 
 Trabalho da disciplina de Desenvolvimento de Sistemas, SENAI.
-Autor: **[SEU NOME COMPLETO]**
+Autor: **Guilherme Senna**
 
 ## Funcionalidades
 
@@ -50,8 +50,8 @@ Autor: **[SEU NOME COMPLETO]**
 ### 1. Baixar o projeto
 
 ```
-git clone <URL-DO-REPOSITORIO>
-cd <NOME-DA-PASTA>
+git clone https://github.com/GuilhermeS1227/SistemaGestao.git
+cd SistemaGestao
 ```
 
 ### 2. Criar o banco de dados
@@ -68,7 +68,8 @@ Dentro da pasta `backend`, configure a conexão com o banco e a chave do JWT. Es
 
 ```
 cd backend
-dotnet user-secrets set "ConnectionStrings:DefaultConnection" "server=localhost;port=3306;database=sistema_gestao;user=root;password=SUA_SENHA_DO_MYSQL"
+dotnet user-secrets set
+ "ConnectionStrings:DefaultConnection" "server=localhost;port=3306;database=sistema_gestao;user=root;password=SUA_SENHA_DO_MYSQL"
 dotnet user-secrets set "Jwt:Key" "escolha-uma-frase-com-no-minimo-32-caracteres"
 ```
 
@@ -102,7 +103,7 @@ Usuário de teste, criado automaticamente pelo backend quando o banco está sem 
 
 | E-mail | Senha |
 |---|---|
-| `admin@email.com` | `123456` |
+| `voce@email.com` | `123456` |
 
 ## Dados de demonstração para o dashboard (opcional)
 
